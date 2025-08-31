@@ -1,0 +1,1987 @@
+Layout.js
+import React from "react";
+import { Link, useLocation } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Sparkles } from "lucide-react";
+
+const navigationItems = [
+  { title: "Home", url: createPageUrl("Home") },
+  { title: "About", url: createPageUrl("About") },
+  { title: "Services", url: createPageUrl("Services") },
+  { title: "Pricing", url: createPageUrl("Pricing") },
+  { title: "Gallery", url: createPageUrl("Gallery") },
+  { title: "Contact", url: createPageUrl("Contact") },
+  { title: "Blog", url: createPageUrl("Blog") }
+];
+
+export default function Layout({ children, currentPageName }) {
+  const location = useLocation();
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Header */}
+      <header className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            {/* Logo */}
+            <Link to={createPageUrl("Home")} className="flex items-center space-x-2">
+              <div className="w-10 h-10 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center">
+                <Sparkles className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-gray-900">Desara</h1>
+                <p className="text-xs text-gray-500">Trusted Cleaning Experts</p>
+              </div>
+            </Link>
+
+            {/* Navigation */}
+            <nav className="hidden md:flex space-x-8">
+              {navigationItems.map((item) => (
+                <Link
+                  key={item.title}
+                  to={item.url}
+                  className={`text-sm font-medium transition-colors duration-200 hover:text-red-600 ${
+                    location.pathname === item.url 
+                      ? 'text-red-600 border-b-2 border-red-600 pb-1' 
+                      : 'text-gray-700'
+                  }`}
+                >
+                  {item.title}
+                </Link>
+              ))}
+            </nav>
+
+            {/* CTA Button */}
+            <Link
+              to={createPageUrl("Contact")}
+              className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:shadow-lg"
+            >
+              Get Free Quote
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main>
+        {children}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="grid md:grid-cols-4 gap-8">
+            {/* Company Info */}
+            <div className="space-y-4">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center">
+                  <Sparkles className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="text-lg font-bold">Desara</h3>
+              </div>
+              <p className="text-gray-400 text-sm">
+                Toronto's trusted house cleaning experts providing reliable, professional cleaning services since 2015.
+              </p>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
+              <ul className="space-y-2">
+                {navigationItems.slice(0, 4).map((item) => (
+                  <li key={item.title}>
+                    <Link
+                      to={item.url}
+                      className="text-gray-400 hover:text-white text-sm transition-colors duration-200"
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Services */}
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Services</h4>
+              <ul className="space-y-2 text-sm text-gray-400">
+                <li>House Cleaning</li>
+                <li>Deep Cleaning</li>
+                <li>Move-In/Move-Out</li>
+                <li>Post Construction</li>
+              </ul>
+            </div>
+
+            {/* Contact Info */}
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Contact</h4>
+              <div className="space-y-3 text-sm text-gray-400">
+                <div className="flex items-center space-x-2">
+                  <Phone className="w-4 h-4" />
+                  <span>(416) 555-CLEAN</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Mail className="w-4 h-4" />
+                  <span>info@desaracleaning.com</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <MapPin className="w-4 h-4" />
+                  <span>Toronto, Ontario</span>
+                </div>
+              </div>
+
+              {/* Social Media */}
+              <div className="flex space-x-4 mt-4">
+                <a href__="#" className="text-gray-400 hover:text-white transition-colors duration-200">
+                  <Facebook className="w-5 h-5" />
+                </a>
+                <a href__="#" className="text-gray-400 hover:text-white transition-colors duration-200">
+                  <Instagram className="w-5 h-5" />
+                </a>
+                <a href__="#" className="text-gray-400 hover:text-white transition-colors duration-200">
+                  <Linkedin className="w-5 h-5" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Bar */}
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+            <p>&copy; 2024 Desara. All rights reserved.</p>
+            <p className="mt-1">Licensed • Insured • Trusted</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+pages/Home.js
+import React from "react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { CheckCircle, Star, Shield, Leaf, Clock, Users } from "lucide-react";
+
+export default function Home() {
+  const services = [
+  {
+    title: "House Cleaning",
+    description: "Regular house cleaning, weekly, bi-weekly, and monthly services",
+    icon: "🏠"
+  },
+  {
+    title: "Deep Cleaning",
+    description: "Thorough deep cleaning for move-ins, seasonal cleaning, and special occasions",
+    icon: "🧽"
+  },
+  {
+    title: "Move-In/Move-Out",
+    description: "Complete cleaning services for moving transitions and property handovers",
+    icon: "📦"
+  }];
+
+  const testimonials = [
+  {
+    name: "Sarah Johnson",
+    text: "Jessica's team has been cleaning our home for 2 years. They're reliable, thorough, and professional. Highly recommended!",
+    rating: 5,
+    image: "https://images.unsplash.com/photo-1494790108755-2616b612b372?w=150&h=150&fit=crop&crop=face"
+  },
+  {
+    name: "Mike Chen",
+    text: "Amazing service! Jessica's team transformed our home after renovation. Attention to detail is outstanding.",
+    rating: 5,
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face"
+  },
+  {
+    name: "Emily Rodriguez",
+    text: "Professional and reliable. They use quality products and leave our home spotless every time.",
+    rating: 5,
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face"
+  }];
+
+  const trustLogos = [
+  { name: "Licensed", icon: Shield },
+  { name: "Eco-Friendly", icon: Leaf },
+  { name: "Insured", icon: CheckCircle },
+  { name: "24/7 Support", icon: Clock }];
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-r from-red-50 to-pink-50 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+                Toronto's
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-pink-600">
+                  {" "}Trusted{" "}
+                </span>
+                House Cleaning Experts
+              </h1>
+              <p className="text-xl text-gray-600 leading-relaxed">
+                Professional, reliable house cleaning services for your home. 
+                Desara delivers exceptional results with every clean.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  to={createPageUrl("Contact")}
+                  className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 hover:shadow-xl hover:scale-105 text-center">
+
+                  Get a Free Quote
+                </Link>
+                <Link
+                  to={createPageUrl("Services")}
+                  className="border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 text-center">
+
+                  View Services
+                </Link>
+              </div>
+            </div>
+            <div className="relative">
+              <img
+                src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&h=600&fit=crop"
+                alt="Professional house cleaning service" className="rounded-2xl shadow-2xl hover:shadow-3xl transition-shadow duration-500" />
+
+              <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                    <CheckCircle className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-gray-900">100% Satisfaction</p>
+                    <p className="text-sm text-gray-600">Guaranteed</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Company Intro */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            Why Choose Desara?
+          </h2>
+          <p className="text-xl text-gray-600 leading-relaxed mb-8">
+            Since 2015, we've been Toronto's most trusted house cleaning service, delivering exceptional results 
+            with professional care and a 100% satisfaction guarantee. Our trained team is 
+            licensed, insured, and committed to making your home spotless.
+          </p>
+          
+          <div className="grid md:grid-cols-4 gap-6">
+            {trustLogos.map((item, index) =>
+            <div key={index} className="flex flex-col items-center space-y-3 p-6 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors duration-300">
+                <item.icon className="w-8 h-8 text-red-600" />
+                <span className="font-medium text-gray-900">{item.name}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Comprehensive house cleaning solutions tailored to your needs
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {services.map((service, index) =>
+            <div
+              key={index}
+              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105">
+
+                <div className="text-center">
+                  <div className="text-4xl mb-4">{service.icon}</div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{service.title}</h3>
+                  <p className="text-gray-600 mb-6">{service.description}</p>
+                  <Link
+                  to={createPageUrl("Services")}
+                  className="inline-flex items-center text-red-600 font-medium hover:text-red-700 transition-colors duration-300">
+
+                    Learn More
+                    <span className="ml-2">→</span>
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">What Our Clients Say</h2>
+            <p className="text-xl text-gray-600">Over 500 satisfied customers in Toronto</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) =>
+            <div
+              key={index}
+              className="bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-8 hover:shadow-lg transition-all duration-300">
+
+                <div className="flex items-center mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) =>
+                <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+                )}
+                </div>
+                <p className="text-gray-700 mb-6 leading-relaxed">"{testimonial.text}"</p>
+                <div className="flex items-center">
+                  <img
+                  src={testimonial.image}
+                  alt={testimonial.name}
+                  className="w-12 h-12 rounded-full mr-4" />
+
+                  <div>
+                    <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
+                    <p className="text-sm text-gray-600">Verified Customer</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-red-600 to-pink-600 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-bold mb-6">Ready for a Spotless Home?</h2>
+          <p className="text-xl mb-8 opacity-90">
+            Get your free quote today and experience the Desara difference
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to={createPageUrl("Contact")}
+              className="bg-white text-red-600 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 hover:shadow-xl">
+
+              Get Free Quote
+            </Link>
+            <a
+              href__="tel:4165552532"
+              className="border-2 border-white text-white hover:bg-white hover:text-red-600 px-8 py-4 rounded-full text-lg font-medium transition-all duration-300">
+
+              Call (416) 555-CLEAN
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>);
+
+}
+pages/About.js
+import React from "react";
+import { CheckCircle, Shield, Users, Award } from "lucide-react";
+
+export default function About() {
+  const values = [
+    {
+      icon: Shield,
+      title: "Reliability",
+      description: "Consistent, dependable service you can trust. We show up on time, every time."
+    },
+    {
+      icon: Users,
+      title: "Trained Professionals",
+      description: "Our team is fully trained, background-checked, and insured for your peace of mind."
+    },
+    {
+      icon: CheckCircle,
+      title: "Flexible Scheduling",
+      description: "We work around your schedule with convenient booking options and availability."
+    },
+    {
+      icon: Award,
+      title: "Eco-Friendly Products",
+      description: "Safe, non-toxic cleaning products that protect your family and the environment."
+    }
+  ];
+
+  const stats = [
+    { number: "500+", label: "Happy Customers" },
+    { number: "9", label: "Years Experience" },
+    { number: "100%", label: "Satisfaction Rate" },
+    { number: "24/7", label: "Customer Support" }
+  ];
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative py-20 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-5xl font-bold mb-6">About Desara</h1>
+              <p className="text-xl leading-relaxed mb-8 opacity-90">
+                Founded in 2015, Desara has grown from a small local business 
+                into Toronto's most trusted house cleaning service. We're passionate about creating 
+                healthy, spotless homes for our clients using professional methods and care.
+              </p>
+              <div className="grid grid-cols-2 gap-6">
+                {stats.slice(0, 2).map((stat, index) => (
+                  <div key={index} className="text-center p-4 bg-white bg-opacity-10 rounded-lg">
+                    <div className="text-3xl font-bold text-blue-400">{stat.number}</div>
+                    <div className="text-sm opacity-75">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative">
+              <img
+                src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=800&h=600&fit=crop"
+                alt="Professional cleaning team"
+                className="rounded-2xl shadow-2xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">Our Mission</h2>
+            <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+              To provide exceptional house cleaning services that enhance the health, comfort, and 
+              cleanliness of our clients' homes while maintaining the highest standards of 
+              professionalism and reliability.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=600&h=400&fit=crop"
+                alt="Eco-friendly cleaning products"
+                className="rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-500"
+              />
+            </div>
+            <div className="space-y-6">
+              <h3 className="text-3xl font-bold text-gray-900">Why We're Different</h3>
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-6 h-6 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Eco-Conscious Approach</h4>
+                    <p className="text-gray-600">We use only environmentally safe, non-toxic cleaning products that are effective yet gentle.</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-6 h-6 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Comprehensive Training</h4>
+                    <p className="text-gray-600">Every team member undergoes extensive training in cleaning techniques, safety protocols, and customer service.</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <CheckCircle className="w-6 h-6 text-green-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Quality Assurance</h4>
+                    <p className="text-gray-600">We perform quality checks on every job to ensure it meets our high standards before completion.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values Section */}
+      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">Why Customers Choose Us</h2>
+            <p className="text-xl text-gray-600">The values that set us apart</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {values.map((value, index) => (
+              <div
+                key={index}
+                className="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+              >
+                <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <value.icon className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4">{value.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{value.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <h2 className="text-4xl font-bold text-gray-900">Meet Our Professional Team</h2>
+              <p className="text-xl text-gray-600 leading-relaxed">
+                Our experienced cleaning professionals are the heart of Desara. 
+                Each team member is carefully selected, thoroughly trained, and committed 
+                to delivering exceptional service.
+              </p>
+              <div className="grid grid-cols-2 gap-6">
+                {stats.slice(2).map((stat, index) => (
+                  <div key={index} className="text-center p-4 bg-blue-50 rounded-lg">
+                    <div className="text-3xl font-bold text-blue-600">{stat.number}</div>
+                    <div className="text-sm text-gray-600">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="flex space-x-4 text-sm text-gray-600">
+                <div className="flex items-center">
+                  <Shield className="w-4 h-4 mr-2 text-green-500" />
+                  Background Checked
+                </div>
+                <div className="flex items-center">
+                  <CheckCircle className="w-4 h-4 mr-2 text-green-500" />
+                  Fully Insured
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <img
+                src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&h=600&fit=crop"
+                alt="Cleaning team in uniform"
+                className="rounded-2xl shadow-2xl"
+              />
+              <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+                    <Users className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-gray-900">Professional Team</p>
+                    <p className="text-sm text-gray-600">Licensed & Trained</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-gradient-to-r from-red-600 to-pink-600 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold mb-4">Ready to Experience the Difference?</h2>
+          <p className="text-xl mb-8 opacity-90">
+            Join hundreds of satisfied customers who trust Desara
+          </p>
+          <a
+            href__={`tel:4165552532`}
+            className="bg-white text-red-600 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 hover:shadow-xl inline-block"
+          >
+            Call (416) 555-CLEAN Today
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
+pages/Services.js
+import React from "react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { CheckCircle, Clock, Shield, Sparkles } from "lucide-react";
+
+export default function Services() {
+  const services = [
+    {
+      title: "House Cleaning",
+      image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop",
+      description: "Regular house cleaning services to keep your home fresh and spotless.",
+      features: [
+        "Weekly, bi-weekly, or monthly cleaning",
+        "Kitchen and bathroom cleaning",
+        "Dusting all surfaces and furniture",
+        "Vacuuming and mopping all floors",
+        "Trash removal and tidying",
+        "Customizable cleaning checklist",
+        "Professional cleaning supplies included"
+      ],
+      pricing: "Starting at $90",
+      icon: "🏠"
+    },
+    {
+      title: "Deep Cleaning",
+      image: "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=800&h=600&fit=crop",
+      description: "Thorough deep cleaning service for comprehensive home sanitization.",
+      features: [
+        "Complete home deep sanitization",
+        "Detailed bathroom scrubbing",
+        "Baseboards and trim cleaning",
+        "Light fixture and fan cleaning",
+        "Cabinet exterior cleaning",
+        "Appliance cleaning (exterior)",
+        "Window sill cleaning"
+      ],
+      pricing: "Starting at $130",
+      icon: "🧽"
+    },
+    {
+      title: "Move-In/Move-Out Cleaning",
+      image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop",
+      description: "Complete cleaning services for moving transitions and property handovers.",
+      features: [
+        "Everything in Deep Clean package",
+        "Inside cabinet cleaning",
+        "Inside appliance cleaning",
+        "Closet interior cleaning",
+        "Detailed floor care",
+        "Window and door frame cleaning",
+        "Property-ready guarantee"
+      ],
+      pricing: "Starting at $150",
+      icon: "📦"
+    }
+  ];
+
+  const addOnServices = [
+    "Window cleaning (exterior)",
+    "Carpet deep cleaning",
+    "Upholstery cleaning",
+    "Refrigerator interior cleaning",
+    "Oven deep cleaning",
+    "Garage cleaning",
+    "Basement cleaning"
+  ];
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="py-20 bg-gradient-to-r from-red-50 to-pink-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl font-bold text-gray-900 mb-6">Our House Cleaning Services</h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+            Professional house cleaning solutions tailored to your specific needs. From regular maintenance 
+            to deep cleaning, Desara has you covered.
+          </p>
+          <div className="flex justify-center space-x-8 text-sm text-gray-600">
+            <div className="flex items-center">
+              <Shield className="w-4 h-4 mr-2 text-green-500" />
+              Licensed & Insured
+            </div>
+            <div className="flex items-center">
+              <Sparkles className="w-4 h-4 mr-2 text-red-500" />
+              Professional Supplies
+            </div>
+            <div className="flex items-center">
+              <Clock className="w-4 h-4 mr-2 text-purple-500" />
+              Flexible Scheduling
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Grid */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="space-y-16">
+            {services.map((service, index) => (
+              <div
+                key={index}
+                className={`grid lg:grid-cols-2 gap-12 items-center ${
+                  index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''
+                }`}
+              >
+                <div className={index % 2 === 1 ? 'lg:col-start-2' : ''}>
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="rounded-2xl shadow-2xl hover:shadow-3xl transition-shadow duration-500 w-full"
+                  />
+                </div>
+                <div className={`space-y-6 ${index % 2 === 1 ? 'lg:col-start-1' : ''}`}>
+                  <div className="flex items-center space-x-3">
+                    <span className="text-4xl">{service.icon}</span>
+                    <h2 className="text-3xl font-bold text-gray-900">{service.title}</h2>
+                  </div>
+                  <p className="text-xl text-gray-600 leading-relaxed">{service.description}</p>
+                  
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">What's Included:</h3>
+                    <div className="grid md:grid-cols-2 gap-2">
+                      {service.features.map((feature, featureIndex) => (
+                        <div key={featureIndex} className="flex items-center space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
+                          <span className="text-gray-600 text-sm">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4">
+                    <div>
+                      <p className="text-2xl font-bold text-blue-600">{service.pricing}</p>
+                      <p className="text-sm text-gray-500">Custom quotes available</p>
+                    </div>
+                    <Link
+                      to={createPageUrl("Contact")}
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 hover:shadow-lg"
+                    >
+                      Get Quote
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Add-On Services */}
+      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Additional Services</h2>
+            <p className="text-xl text-gray-600">Customize your cleaning with these add-on services</p>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-lg p-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {addOnServices.map((service, index) => (
+                <div key={index} className="flex items-center space-x-3 p-4 bg-gray-50 rounded-lg">
+                  <CheckCircle className="w-5 h-5 text-blue-500" />
+                  <span className="text-gray-700">{service}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 text-center">
+              <p className="text-gray-600 mb-4">Ask about adding any of these services to your cleaning package</p>
+              <Link
+                to={createPageUrl("Contact")}
+                className="inline-flex items-center text-blue-600 font-medium hover:text-blue-700"
+              >
+                Contact us for pricing
+                <span className="ml-2">→</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Process Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Process</h2>
+            <p className="text-xl text-gray-600">Simple steps to get your space spotless</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                step: "1",
+                title: "Book Your Service",
+                description: "Contact us for a free quote and schedule your cleaning at your convenience.",
+                icon: "📞"
+              },
+              {
+                step: "2",
+                title: "We Clean",
+                description: "Our professional team arrives with all supplies and gets to work making your space spotless.",
+                icon: "🧹"
+              },
+              {
+                step: "3",
+                title: "Quality Check",
+                description: "We perform a thorough quality check to ensure every detail meets our high standards.",
+                icon: "✅"
+              }
+            ].map((process, index) => (
+              <div key={index} className="text-center">
+                <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl">{process.icon}</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{process.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{process.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-gradient-to-r from-red-600 to-pink-600 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+          <p className="text-xl mb-8 opacity-90">
+            Contact us today for a free quote tailored to your specific needs
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to={createPageUrl("Contact")}
+              className="bg-white text-red-600 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 hover:shadow-xl"
+            >
+              Get Free Quote
+            </Link>
+            <a
+              href__="tel:4165552532"
+              className="border-2 border-white text-white hover:bg-white hover:text-red-600 px-8 py-4 rounded-full text-lg font-medium transition-all duration-300"
+            >
+              Call Now
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+pages/Pricing.js
+import React from "react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { CheckCircle, Star, Phone } from "lucide-react";
+
+export default function Pricing() {
+  const basePricing = [
+    {
+      size: "Studio/1 bed, 1 bath",
+      standard: "$90-120",
+      deepClean: "$130-170",
+      moveInOut: "$150-1990"
+    },
+    {
+      size: "2 bed, 1-2 bath",
+      standard: "$120-160",
+      deepClean: "$170-210",
+      moveInOut: "$190-2330"
+    },
+    {
+      size: "3 bed, 2 bath",
+      standard: "$150-190",
+      deepClean: "$200-250",
+      moveInOut: "$220-2880"
+    },
+    {
+      size: "4+ bed, 3+bath",
+      standard: "$200+",
+      deepClean: "$250+",
+      moveInOut: "$300+"
+    }
+  ];
+
+  const hourlyRates = [
+    { service: "Standard Clean", rate: "$30-40" },
+    { service: "Deep Clean", rate: "$40-50" },
+    { service: "Last-minute/Rush", rate: "$50+" }
+  ];
+
+  const addOnServices = [
+    { service: "Inside oven", price: "$25-440" },
+    { service: "Inside refrigerator", price: "$25-440" },
+    { service: "Interior windows", price: "$15-25" },
+    { service: "Laundry folding", price: "$20+" },
+    { service: "Pet hair removal", price: "$20+" }
+  ];
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="py-20 bg-gradient-to-r from-red-50 to-pink-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl font-bold text-gray-900 mb-6">House Cleaning Pricing</h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+            Transparent, competitive pricing with no hidden fees. Choose the service that's right for you, 
+            or let us create a custom solution for your home.
+          </p>
+          <div className="bg-white rounded-full px-6 py-3 inline-flex items-center shadow-lg">
+            <Star className="w-5 h-5 text-yellow-400 mr-2" />
+            <span className="text-gray-700 font-medium">All prices include supplies and equipment</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Base Pricing Table */}
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Base Pricing (Flat Rate)</h2>
+            <p className="text-xl text-gray-600">Competitive rates based on home size and service type</p>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-xl overflow-hidden border">
+            <div className="bg-red-600 text-white p-6">
+              <h3 className="text-2xl font-bold text-center">Desara - House Cleaning Pricing</h3>
+            </div>
+            
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="px-6 py-4 text-left text-lg font-bold text-gray-900">Home Size</th>
+                    <th className="px-6 py-4 text-center text-lg font-bold text-gray-900">Standard</th>
+                    <th className="px-6 py-4 text-center text-lg font-bold text-gray-900">Deep Clean</th>
+                    <th className="px-6 py-4 text-center text-lg font-bold text-gray-900">Move-In/Out</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200">
+                  {basePricing.map((pricing, index) => (
+                    <tr key={index} className="hover:bg-gray-50">
+                      <td className="px-6 py-4 text-gray-900 font-medium">{pricing.size}</td>
+                      <td className="px-6 py-4 text-center text-gray-900 font-semibold">{pricing.standard}</td>
+                      <td className="px-6 py-4 text-center text-gray-900 font-semibold">{pricing.deepClean}</td>
+                      <td className="px-6 py-4 text-center text-gray-900 font-semibold">{pricing.moveInOut}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Hourly & Add-on Services */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Hourly Rates */}
+            <div className="bg-white rounded-2xl shadow-lg p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+                Hourly Option (If Needed)
+              </h3>
+              <p className="text-gray-600 mb-6 text-center">Hourly (Per Cleaner)</p>
+              
+              <div className="space-y-4">
+                {hourlyRates.map((rate, index) => (
+                  <div key={index} className="flex justify-between items-center p-4 bg-red-50 rounded-lg">
+                    <span className="font-medium text-gray-900">{rate.service}</span>
+                    <span className="font-bold text-red-600 text-lg">{rate.rate}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Add-on Services */}
+            <div className="bg-white rounded-2xl shadow-lg p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+                Add-on Services
+              </h3>
+              
+              <div className="space-y-4">
+                {addOnServices.map((service, index) => (
+                  <div key={index} className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                    <span className="font-medium text-gray-900">{service.service}</span>
+                    <span className="font-bold text-red-600 text-lg">{service.price}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+                <p className="text-sm text-gray-700 text-center">
+                  <strong>Note:</strong> Add-on services can be combined with any cleaning package
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Service Descriptions */}
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">What's Included in Each Service</h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Standard Clean</h3>
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Dusting all surfaces</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Vacuuming & mopping</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Bathroom cleaning</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Kitchen cleaning</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Trash removal</li>
+              </ul>
+            </div>
+
+            <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Deep Clean</h3>
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Everything in Standard</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Baseboards & trim</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Light fixtures</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Cabinet exteriors</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Detailed scrubbing</li>
+              </ul>
+            </div>
+
+            <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Move-In/Out</h3>
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Everything in Deep Clean</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Inside cabinets</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Inside appliances</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Closet cleaning</li>
+                <li className="flex items-center"><CheckCircle className="w-4 h-4 text-green-500 mr-2" />Window sills</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Pricing FAQs</h2>
+          </div>
+
+          <div className="space-y-6">
+            {[
+              {
+                question: "Do you provide cleaning supplies and equipment?",
+                answer: "Yes! All our services include professional-grade cleaning supplies and equipment. We bring everything needed to clean your home effectively."
+              },
+              {
+                question: "Are there any hidden fees?",
+                answer: "No hidden fees ever. Our quotes include everything: labor, supplies, equipment, and taxes. The price we quote is the price you pay."
+              },
+              {
+                question: "Do you offer discounts for regular service?",
+                answer: "Yes! Regular weekly or bi-weekly clients receive discounted rates. Contact us for details on our recurring service pricing."
+              },
+              {
+                question: "How do you determine the final price?",
+                answer: "Final pricing depends on home size, condition, specific requests, and frequency of service. We provide free estimates for accurate pricing."
+              }
+            ].map((faq, index) => (
+              <div key={index} className="bg-white rounded-lg shadow-md p-6">
+                <h3 className="font-bold text-gray-900 mb-3">{faq.question}</h3>
+                <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-gradient-to-r from-red-600 to-pink-600 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold mb-4">Ready for Your Free Quote?</h2>
+          <p className="text-xl mb-8 opacity-90">
+            Contact us today and we'll provide a detailed, no-obligation quote within 24 hours
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to={createPageUrl("Contact")}
+              className="bg-white text-red-600 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 hover:shadow-xl"
+            >
+              Get Free Quote
+            </Link>
+            <a
+              href__="tel:4165552532"
+              className="border-2 border-white text-white hover:bg-white hover:text-red-600 px-8 py-4 rounded-full text-lg font-medium transition-all duration-300"
+            >
+              Call (416) 555-CLEAN
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+pages/Gallery.js
+import React, { useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+
+export default function Gallery() {
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState("all");
+
+  const galleryImages = [
+    {
+      id: 1,
+      before: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/841a408df_524708754_122100684212959035_2682818827688829720_n.jpg",
+      after: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/c1226a3bb_514255466_122105173370959035_8403476334335315570_n.jpg",
+      category: "residential",
+      title: "Bathroom Deep Clean",
+      description: "Complete bathroom transformation with detailed scrubbing and sanitization"
+    },
+    {
+      id: 2,
+      before: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&h=600&fit=crop",
+      after: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&h=600&fit=crop",
+      category: "residential",
+      title: "Kitchen Deep Clean",
+      description: "Post-renovation deep cleaning with appliance detailing"
+    },
+    {
+      id: 3,
+      before: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop",
+      after: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&h=600&fit=crop",
+      category: "residential",
+      title: "Living Room Cleaning",
+      description: "Complete living room cleaning with furniture dusting and organization"
+    },
+    {
+      id: 4,
+      before: "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=800&h=600&fit=crop",
+      after: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop",
+      category: "deep-clean",
+      title: "Master Bedroom Clean",
+      description: "Deep cleaning and organization of master bedroom"
+    },
+    {
+      id: 5,
+      before: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&h=600&fit=crop",
+      after: "https://images.unsplash.com/photo-1600607687644-aac4c3eac7f4?w=800&h=600&fit=crop",
+      category: "move-out",
+      title: "Move-Out Deep Clean",
+      description: "Complete move-out cleaning service for property handover"
+    },
+    {
+      id: 6,
+      before: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&h=600&fit=crop",
+      after: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&h=600&fit=crop",
+      category: "residential",
+      title: "Home Office Cleaning",
+      description: "Professional home office cleaning and organization"
+    }
+  ];
+
+  const categories = [
+    { id: "all", label: "All Projects" },
+    { id: "residential", label: "House Cleaning" },
+    { id: "deep-clean", label: "Deep Clean" },
+    { id: "move-out", label: "Move-In/Out" }
+  ];
+
+  const filteredImages = selectedCategory === "all" 
+    ? galleryImages 
+    : galleryImages.filter(img => img.category === selectedCategory);
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="py-20 bg-gradient-to-r from-red-50 to-pink-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl font-bold text-gray-900 mb-6">Our Work Gallery</h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            See the transformation! Browse our before and after photos showcasing the quality 
+            and attention to detail that sets Desara apart.
+          </p>
+        </div>
+      </section>
+
+      {/* Filter Tabs */}
+      <section className="py-12 bg-white border-b">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap justify-center gap-4">
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                onClick={() => setSelectedCategory(category.id)}
+                className={`px-6 py-3 rounded-full font-medium transition-all duration-300 ${
+                  selectedCategory === category.id
+                    ? 'bg-red-600 text-white shadow-lg'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                {category.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Grid */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredImages.map((image) => (
+              <div
+                key={image.id}
+                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500"
+              >
+                {/* Before/After Images */}
+                <div className="relative group cursor-pointer" onClick={() => setSelectedImage(image)}>
+                  <div className="grid grid-cols-2 h-64">
+                    <div className="relative overflow-hidden">
+                      <img
+                        src={image.before}
+                        alt="Before cleaning"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-medium">
+                        Before
+                      </div>
+                    </div>
+                    <div className="relative overflow-hidden">
+                      <img
+                        src={image.after}
+                        alt="After cleaning"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute top-2 right-2 bg-green-500 text-white px-2 py-1 rounded text-sm font-medium">
+                        After
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
+                    <div className="bg-white bg-opacity-90 text-gray-900 px-4 py-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      Click to view larger
+                    </div>
+                  </div>
+                </div>
+
+                {/* Image Info */}
+                <div className="p-6">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">{image.title}</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">{image.description}</p>
+                  <div className="mt-4">
+                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
+                      image.category === 'residential' ? 'bg-red-100 text-red-800' :
+                      image.category === 'deep-clean' ? 'bg-green-100 text-green-800' :
+                      'bg-blue-100 text-blue-800'
+                    }`}>
+                      {image.category === 'residential' ? 'House Cleaning' : 
+                       image.category === 'deep-clean' ? 'Deep Clean' : 
+                       image.category === 'move-out' ? 'Move-In/Out' : 
+                       image.category.charAt(0).toUpperCase() + image.category.slice(1).replace('-', ' ')}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Modal for enlarged view */}
+      {selectedImage && (
+        <div className="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4">
+          <div className="relative max-w-6xl mx-auto">
+            <button
+              onClick={() => setSelectedImage(null)}
+              className="absolute -top-12 right-0 text-white hover:text-gray-300 transition-colors duration-300"
+            >
+              <X className="w-8 h-8" />
+            </button>
+            
+            <div className="bg-white rounded-2xl overflow-hidden">
+              <div className="grid md:grid-cols-2">
+                <div className="relative">
+                  <img
+                    src={selectedImage.before}
+                    alt="Before cleaning"
+                    className="w-full h-96 object-cover"
+                  />
+                  <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded text-sm font-medium">
+                    Before
+                  </div>
+                </div>
+                <div className="relative">
+                  <img
+                    src={selectedImage.after}
+                    alt="After cleaning"
+                    className="w-full h-96 object-cover"
+                  />
+                  <div className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded text-sm font-medium">
+                    After
+                  </div>
+                </div>
+              </div>
+              <div className="p-6">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">{selectedImage.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{selectedImage.description}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Stats Section */}
+      <section className="py-16 bg-gradient-to-r from-red-600 to-pink-600 text-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8 text-center">
+            {[
+              { number: "500+", label: "Homes Cleaned" },
+              { number: "100%", label: "Customer Satisfaction" },
+              { number: "9", label: "Years Experience" },
+              { number: "50+", label: "Before/After Photos" }
+            ].map((stat, index) => (
+              <div key={index}>
+                <div className="text-4xl font-bold mb-2">{stat.number}</div>
+                <div className="text-lg opacity-90">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Ready to See Your Own Transformation?</h2>
+          <p className="text-xl text-gray-600 mb-8">
+            Let us create amazing before and after results for your home too
+          </p>
+          <a
+            href__={`tel:4165552532`}
+            className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 hover:shadow-xl inline-block"
+          >
+            Schedule Your Clean Today
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
+pages/Contact.js
+import React, { useState } from "react";
+import { ContactForm } from "@/entities/ContactForm";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Phone, Mail, MapPin, Clock, CheckCircle, Send } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    service_needed: "",
+    property_size: "",
+    frequency: "",
+    message: ""
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleInputChange = (field, value) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    try {
+      await ContactForm.create(formData);
+      setIsSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        service_needed: "",
+        property_size: "",
+        frequency: "",
+        message: ""
+      });
+    } catch (error) {
+      console.error("Error submitting form:", error);
+    }
+    
+    setIsSubmitting(false);
+  };
+
+  const contactInfo = [
+    {
+      icon: Phone,
+      title: "Phone",
+      details: "(416) 555-CLEAN",
+      subDetails: "Call or text us anytime"
+    },
+    {
+      icon: Mail,
+      title: "Email",
+      details: "info@desara.com", // Changed company email
+      subDetails: "We respond within 2 hours"
+    },
+    {
+      icon: MapPin,
+      title: "Service Area",
+      details: "Greater Toronto Area",
+      subDetails: "Including suburbs"
+    },
+    {
+      icon: Clock,
+      title: "Hours",
+      details: "Mon-Sat: 8AM-6PM",
+      subDetails: "Sunday: Emergency only"
+    }
+  ];
+
+  if (isSubmitted) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-green-50 to-white">
+        <div className="max-w-lg mx-auto px-4 text-center">
+          <div className="bg-white rounded-2xl shadow-xl p-8">
+            <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+              <CheckCircle className="w-8 h-8 text-white" />
+            </div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-4">Thank You!</h1>
+            <p className="text-xl text-gray-600 mb-6 leading-relaxed">
+              Your quote request has been received. Desara will contact you within 2 hours during business hours 
+              with a detailed estimate.
+            </p>
+            <div className="space-y-4">
+              <p className="text-gray-600">
+                <strong>Need immediate assistance?</strong>
+              </p>
+              <a
+                href__="tel:4165552532"
+                className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 hover:shadow-xl inline-block"
+              >
+                Call (416) 555-CLEAN
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="py-20 bg-gradient-to-r from-red-50 to-pink-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl font-bold text-gray-900 mb-6">Get Your Free Quote</h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            Ready to experience Desara? Contact us today for a detailed, 
+            no-obligation quote tailored to your specific cleaning needs.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16">
+            {/* Contact Form */}
+            <div>
+              <Card className="shadow-xl border-0">
+                <CardHeader className="bg-gradient-to-r from-red-600 to-pink-600 text-white rounded-t-lg">
+                  <CardTitle className="text-2xl flex items-center">
+                    <Send className="w-6 h-6 mr-3" />
+                    Request Your Quote
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-8">
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Personal Information */}
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="name">Full Name *</Label>
+                        <Input
+                          id="name"
+                          value={formData.name}
+                          onChange={(e) => handleInputChange("name", e.target.value)}
+                          placeholder="Your full name"
+                          required
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="email">Email Address *</Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          value={formData.email}
+                          onChange={(e) => handleInputChange("email", e.target.value)}
+                          placeholder="your@email.com"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="phone">Phone Number</Label>
+                      <Input
+                        id="phone"
+                        value={formData.phone}
+                        onChange={(e) => handleInputChange("phone", e.target.value)}
+                        placeholder="(416) 555-0123"
+                      />
+                    </div>
+
+                    {/* Service Details */}
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="service">Service Needed *</Label>
+                        <Select value={formData.service_needed} onValueChange={(value) => handleInputChange("service_needed", value)}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select service type" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="residential">Residential Cleaning</SelectItem>
+                            <SelectItem value="commercial">Commercial/Office</SelectItem>
+                            <SelectItem value="deep-clean">Deep Cleaning</SelectItem>
+                            <SelectItem value="move-out">Move-in/Move-out</SelectItem>
+                            <SelectItem value="other">Other</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="frequency">Frequency</Label>
+                        <Select value={formData.frequency} onValueChange={(value) => handleInputChange("frequency", value)}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="How often?" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="one-time">One-time</SelectItem>
+                            <SelectItem value="weekly">Weekly</SelectItem>
+                            <SelectItem value="bi-weekly">Bi-weekly</SelectItem>
+                            <SelectItem value="monthly">Monthly</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="property_size">Property Size</Label>
+                      <Input
+                        id="property_size"
+                        value={formData.property_size}
+                        onChange={(e) => handleInputChange("property_size", e.target.value)}
+                        placeholder="e.g., 2000 sq ft, 3 bedrooms, etc."
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="message">Additional Details</Label>
+                      <Textarea
+                        id="message"
+                        value={formData.message}
+                        onChange={(e) => handleInputChange("message", e.target.value)}
+                        placeholder="Tell us about any special requests, areas of focus, or questions you have..."
+                        className="h-32"
+                      />
+                    </div>
+
+                    <Button
+                      type="submit"
+                      disabled={isSubmitting || !formData.name || !formData.email || !formData.service_needed}
+                      className="w-full bg-red-600 hover:bg-red-700 text-white py-4 text-lg font-medium rounded-full transition-all duration-300 hover:shadow-xl"
+                    >
+                      {isSubmitting ? "Sending Request..." : "Get My Free Quote"}
+                    </Button>
+                  </form>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Contact Information */}
+            <div className="space-y-8">
+              <div>
+                <h2 className="text-3xl font-bold text-gray-900 mb-6">Contact Information</h2>
+                <p className="text-xl text-gray-600 leading-relaxed mb-8">
+                  Get in touch with us today. We're here to answer your questions and provide 
+                  you with the best cleaning service in Toronto.
+                </p>
+              </div>
+
+              <div className="grid gap-6">
+                {contactInfo.map((info, index) => (
+                  <div key={index} className="flex items-start space-x-4 p-6 bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl">
+                    <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                      <info.icon className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900 mb-1">{info.title}</h3>
+                      <p className="text-lg text-gray-700 font-medium">{info.details}</p>
+                      <p className="text-sm text-gray-600">{info.subDetails}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Emergency Contact */}
+              <div className="bg-red-50 border border-red-200 rounded-xl p-6">
+                <h3 className="font-bold text-red-900 mb-2">Emergency Cleaning Services</h3>
+                <p className="text-red-700 mb-4">
+                  Need urgent cleaning services? We offer emergency cleaning for water damage, 
+                  flooding, or other urgent situations.
+                </p>
+                <a
+                  href__="tel:4165552532"
+                  className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 inline-block"
+                >
+                  Emergency Line: (416) 555-CLEAN
+                </a>
+              </div>
+
+              {/* Service Areas */}
+              <div className="bg-green-50 border border-green-200 rounded-xl p-6">
+                <h3 className="font-bold text-green-900 mb-3">Service Areas</h3>
+                <div className="grid grid-cols-2 gap-2 text-sm text-green-700">
+                  {[
+                    "Downtown Toronto", "North York", "Scarborough", "Etobicoke",
+                    "Mississauga", "Brampton", "Markham", "Richmond Hill",
+                    "Vaughan", "Burlington", "Oakville", "Pickering"
+                  ].map((area, index) => (
+                    <div key={index} className="flex items-center">
+                      <CheckCircle className="w-3 h-3 mr-2 text-green-500" />
+                      {area}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Map Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">We Serve the Greater Toronto Area</h2>
+            <p className="text-xl text-gray-600">Professional cleaning services throughout Toronto and surrounding areas</p>
+          </div>
+          
+          <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div className="aspect-w-16 aspect-h-9 h-96">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d184551.90977209407!2d-79.54286829296875!3d43.71837180439375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb90d7c63ba5%3A0x323555502ab4c477!2sToronto%2C%20ON!5e0!3m2!1sen!2sca!4v1652901234567!5m2!1sen!2sca"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Desara Toronto Service Area"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+pages/Blog.js
+import React from "react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { Clock, User, ArrowRight } from "lucide-react";
+
+export default function Blog() {
+  const blogPosts = [
+    {
+      id: 1,
+      title: "10 Essential Spring Cleaning Tips for Toronto Homes",
+      excerpt: "Get your home ready for spring with these professional cleaning tips that will make your space fresh and inviting.",
+      image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop",
+      author: "Jessica Smith",
+      date: "March 15, 2024",
+      readTime: "5 min read",
+      category: "Home Tips"
+    },
+    {
+      id: 2,
+      title: "The Benefits of Eco-Friendly Cleaning Products",
+      excerpt: "Discover why switching to eco-friendly cleaning products is better for your family's health and the environment.",
+      image: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=800&h=400&fit=crop",
+      author: "Mike Chen",
+      date: "March 10, 2024",
+      readTime: "4 min read",
+      category: "Eco-Friendly"
+    },
+    {
+      id: 3,
+      title: "How Often Should You Deep Clean Your Office?",
+      excerpt: "Learn the optimal frequency for deep cleaning your office space to maintain a healthy and productive work environment.",
+      image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=400&fit=crop",
+      author: "Emily Rodriguez",
+      date: "March 5, 2024",
+      readTime: "6 min read",
+      category: "Commercial"
+    },
+    {
+      id: 4,
+      title: "DIY vs Professional Cleaning: When to Call the Experts",
+      excerpt: "Understanding when it's worth doing it yourself and when it's better to call professional cleaners in Toronto.",
+      image: "https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=800&h=400&fit=crop",
+      author: "David Kim",
+      date: "February 28, 2024",
+      readTime: "7 min read",
+      category: "Professional Tips"
+    },
+    {
+      id: 5,
+      title: "Maintaining Clean Air Quality in Your Home",
+      excerpt: "Simple strategies to improve indoor air quality through proper cleaning and maintenance routines.",
+      image: "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=800&h=400&fit=crop",
+      author: "Lisa Park",
+      date: "February 25, 2024",
+      readTime: "5 min read",
+      category: "Health & Safety"
+    },
+    {
+      id: 6,
+      title: "Post-Renovation Cleaning: What You Need to Know",
+      excerpt: "Essential tips for cleaning up after home renovations and ensuring your space is safe and spotless.",
+      image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=400&fit=crop",
+      author: "Tom Wilson",
+      date: "February 20, 2024",
+      readTime: "8 min read",
+      category: "Deep Cleaning"
+    }
+  ];
+
+  const categories = ["All", "Home Tips", "Eco-Friendly", "Commercial", "Professional Tips", "Health & Safety", "Deep Cleaning"];
+
+  const featuredPost = blogPosts[0];
+  const recentPosts = blogPosts.slice(1);
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="py-20 bg-gradient-to-r from-red-50 to-pink-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl font-bold text-gray-900 mb-6">Cleaning Tips & Insights</h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            Expert advice, tips, and insights from the Desara team. 
+            Learn how to keep your home spotless and healthy.
+          </p>
+        </div>
+      </section>
+
+      {/* Featured Post */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">Featured Article</h2>
+            <p className="text-gray-600">Our latest and most popular cleaning insights</p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center bg-gradient-to-r from-blue-50 to-teal-50 rounded-3xl overflow-hidden">
+            <div className="p-8 lg:p-12">
+              <div className="flex items-center space-x-4 mb-4">
+                <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                  {featuredPost.category}
+                </span>
+                <div className="flex items-center text-sm text-gray-600">
+                  <Clock className="w-4 h-4 mr-1" />
+                  {featuredPost.readTime}
+                </div>
+              </div>
+              <h3 className="text-3xl font-bold text-gray-900 mb-4 leading-tight">
+                {featuredPost.title}
+              </h3>
+              <p className="text-xl text-gray-600 leading-relaxed mb-6">
+                {featuredPost.excerpt}
+              </p>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                    <User className="w-6 h-6 text-gray-600" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900">{featuredPost.author}</p>
+                    <p className="text-sm text-gray-600">{featuredPost.date}</p>
+                  </div>
+                </div>
+                <button className="flex items-center text-blue-600 font-medium hover:text-blue-700 transition-colors duration-300">
+                  Read More
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </button>
+              </div>
+            </div>
+            <div className="h-96 lg:h-full">
+              <img
+                src={featuredPost.image}
+                alt={featuredPost.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Posts Grid */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">Recent Articles</h2>
+            
+            {/* Category Filter */}
+            <div className="flex flex-wrap gap-3">
+              {categories.map((category, index) => (
+                <button
+                  key={index}
+                  className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border-2 border-gray-200 text-gray-700 hover:border-blue-600 hover:text-blue-600 hover:bg-blue-50"
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {recentPosts.map((post) => (
+              <article
+                key={post.id}
+                className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 hover:scale-105"
+              >
+                <div className="relative overflow-hidden">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="w-full h-48 object-cover hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute top-4 left-4">
+                    <span className="bg-white bg-opacity-90 text-gray-900 px-3 py-1 rounded-full text-sm font-medium">
+                      {post.category}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <div className="flex items-center text-sm text-gray-600 mb-3">
+                    <Clock className="w-4 h-4 mr-1" />
+                    <span className="mr-4">{post.readTime}</span>
+                    <span>{post.date}</span>
+                  </div>
+                  
+                  <h3 className="text-xl font-bold text-gray-900 mb-3 leading-tight hover:text-blue-600 transition-colors duration-300 cursor-pointer">
+                    {post.title}
+                  </h3>
+                  
+                  <p className="text-gray-600 leading-relaxed mb-4 line-clamp-3">
+                    {post.excerpt}
+                  </p>
+
+                  <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                        <User className="w-4 h-4 text-gray-600" />
+                      </div>
+                      <span className="text-sm font-medium text-gray-900">{post.author}</span>
+                    </div>
+                    <button className="text-blue-600 hover:text-blue-700 font-medium text-sm transition-colors duration-300">
+                      Read More →
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <section className="py-16 bg-gradient-to-r from-red-600 to-pink-600 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold mb-4">Stay Updated</h2>
+          <p className="text-xl mb-8 opacity-90">
+            Subscribe to our newsletter for the latest cleaning tips and special offers
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+            <input
+              type="email"
+              placeholder="Your email address"
+              className="flex-1 px-4 py-3 rounded-full text-gray-900 focus:outline-none focus:ring-2 focus:ring-white"
+            />
+            <button className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 rounded-full font-medium transition-all duration-300">
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Need Professional House Cleaning?</h2>
+          <p className="text-xl text-gray-600 mb-8">
+            While these tips are helpful, sometimes you need the experts. Let Desara handle the hard work.
+          </p>
+          <Link
+            to={createPageUrl("Contact")}
+            className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 hover:shadow-xl inline-block"
+          >
+            Get Your Free Quote
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
+entities/ContactForm.json
+{
+  "name": "ContactForm",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Customer's full name"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Customer's email address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Customer's phone number"
+    },
+    "service_needed": {
+      "type": "string",
+      "enum": [
+        "residential",
+        "commercial",
+        "deep-clean",
+        "move-out",
+        "other"
+      ],
+      "description": "Type of service needed"
+    },
+    "property_size": {
+      "type": "string",
+      "description": "Size of property (sq ft or rooms)"
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "one-time",
+        "weekly",
+        "bi-weekly",
+        "monthly"
+      ],
+      "description": "Cleaning frequency preference"
+    },
+    "message": {
+      "type": "string",
+      "description": "Additional details or special requests"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "quoted",
+        "scheduled",
+        "completed"
+      ],
+      "default": "new",
+      "description": "Status of the inquiry"
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "service_needed"
+  ]
+}
